@@ -10,12 +10,12 @@ const Navbar = () => {
 
     const login = async () =>{
         const resp = await axiosInstance.get('/auth/login');
-        responseData = resp.data
+        const responseData = resp.data
         console.log(responseData)
 
         if (responseData.statusCode === 200){
-            authUrl = responseData.url;
-            window.open(url, "Authenticate Composio", "width=300,height=200");
+            const authUrl = responseData.url;
+            window.open(authUrl, "Authenticate Composio", "width=300,height=200");
         }
         else {
             console.log(resp);
@@ -27,22 +27,22 @@ const Navbar = () => {
     const logout = () => setIsLoggedOut();
 
     return (
-        <nav className="navbar">
-            <div className="navbar-container">
-                <div className="navbar-title">Calendar</div>
-                <div className="navbar-actions">
-                    {!isLoggedIn ? (
-                        <button className="navbar-button" onClick={login}>
-                            Login
-                        </button>
-                    ) : (
-                        <button className="navbar-button navbar-button-logout" onClick={logout}>
-                            Logout
-                        </button>
-                    )}
-                </div>
+        <div className="flex w-full bg-neutral-900 px-12 border-b border-neutral-700 font-serif items-center justify-between h-20">
+            <div className="text-4xl text-white font-serif">
+                Calender
             </div>
-        </nav>
+            <div>
+                {isLoggedIn ? (
+                    <div>
+                        <button className="px-4 py-2 bg-neutral-300 text-neutral-800 text-[16px] rounded-xl cursor-pointer">Logout</button>
+                    </div>
+                ) : (
+                    <div>
+                        <button onClick={login} className="px-4 py-2 bg-neutral-300 text-neutral-800 text-[16px] rounded-xl cursor-pointer">Login</button>
+                    </div>
+                )}
+            </div>
+        </div>
     );
 };
 
